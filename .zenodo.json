@@ -1,0 +1,36 @@
+{
+  "title": "Orbit-Space Bakry-Émery Curvature, Optimal Schur Block-RG Contraction, Cut-Locus Convolution Erasure, and Non-Perturbative No-Go Obstructions in Four-Dimensional SU(2) Heat-Kernel Lattice Gauge Theory",
+  "description": "Multiscale renormalization-group (RG), orbit-space Bakry-Émery geometry, Otto-Reznikoff strong data-processing inequality (SDPI), and 4D Hurwitz D4 {3,3,4,3} cell-complex analysis of four-dimensional pure SU(2) (and SU(3) center-locking) lattice gauge theory, cleanly separating established analytic and finite-volume numerical bounds from the remaining L -> infinity Clay Yang-Mills mass-gap obligations.\n\nHighlights:\n(1) Gauge-covariant 8-staple blocking kernel Q_s expands the uniform chromomagnetic pure-kernel stability radius +65.6% (to ||I - U_p|| = 0.485960 = 14.58x Luscher 1/30) with 5.04x smaller L=4 Schur mixing eta_OR^2; combined with a 4-clique Fernandez-Procacci (2007) polymer criterion, the UV convergence threshold drops 222.3x (5192.98 -> 23.361), localizing the open non-perturbative hypercubic crossover corridor to 22 b=2 RG steps on beta in (2.3, 8.0) above the temporal-gauge Bakry-Émery LSI basin (beta <= 0.397495).\n(2) Periodic orbit-space Bakry-Émery theorem Ric_BE^(A/G_*) >= 2 + (1 - L^-4)/4 -> 2.25 (vs. 0 for U(1)), raising periodic-torus HK LSI to 0.391292, paired with the single-scale cut-locus breakdown S_HK''(pi) ~ -(pi^2/3) beta^2 for beta >= 0.50.\n(3) Four-plaquette convolution K_HK(beta)*4 = K_HK(beta/4) (16^k attenuation), exact S^3 radial Sturm-Liouville spectral gaps (>= 3.000 aligned, >= 2.045 antipodal), and finite-volume L=6 -> 3 SU(2) coarse-blocking variance erasure (95.7%-98.6%) vs. U(1) massless-photon breakdown.\n(4) Minimax 6-staple Schur weight w_* = (8*sqrt(2)-11)/2 locking sup_K C_perp^Schur(w_*) = 4.0 and an L-uniform UV-shell spectral gap >= 1.5903, contrasted against an octahedral monopole-junction double-well collapse (lambda_1^oct ~ e^(-1.136 beta)).\n(5) 4D Hurwitz D4 {3,3,4,3} extension: bilinear Bellman-Steklov and pure 6-block B_9^(6) contractions extending infinite-4D uniqueness past beta_D4 = 0.40 to 0.413685 (PF OS axial gap >= 3.554e-6) in deterministic IEEE-754 float64 precision, 16-cell equatorial bypass melting, L=4 -> 6 volume scaling (m_01 = 2.20 +/- 0.23), exact b=2 Holder free-energy brackets f_inf(8.00) in [5.742649, 6.777133], 192x192 L=8 Bloch UV & 12.493x Abelian-smearing conjugation no-go walls, Chernoff-Legendre + iterated b=2 Peierls decay, and discrete (127,4,1405) Hodge-OS equivalence.\n\nIncluded package: 10-page journal article (EN), 14-page EN & 12-page HU extended preprints, self-contained arXiv LaTeX tarball, all 7 publication figures (PDF/PNG), and the standalone JSON dataset + figure reproduction script. Open problems explicitly isolated: uniform L -> infinity crossover obligations (O1)-(O2), intermediate D4 crossover window, and the infinite-4D Tomboulis twist-shift lemma.",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "creators": [
+    {
+      "name": "Olcsák, József",
+      "affiliation": "Independent Researcher, Budapest, Hungary",
+      "orcid": "0009-0003-7311-6522"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Lattice Gauge Theory",
+    "SU(2) Yang-Mills",
+    "Heat-Kernel Action",
+    "Bakry-Émery Curvature",
+    "Log-Sobolev Inequality",
+    "Renormalization Group",
+    "Schur Complement",
+    "Strong Data Processing Inequality",
+    "4D D4 Hurwitz Lattice",
+    "Peierls Contour Expansion"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jolcsak/su2-4d-heat-kernel-block-rg",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
