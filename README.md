@@ -1,5 +1,11 @@
 # Four-Dimensional SU(2) Heat-Kernel Block-RG Contraction, Orbit-Space Bakry–Émery Curvature, Coarse-Blocking SDPI, and 4D $D_4$ Cell-Complex Extensions
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25289587.svg)](https://doi.org/10.5281/zenodo.25289587)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25289586.svg)](https://doi.org/10.5281/zenodo.25289586)
+
+- **Zenodo Archival Record (`v1.0.0`):** <https://zenodo.org/records/25289587> (`10.5281/zenodo.25289587`)
+- **Zenodo Concept DOI (all versions):** <https://doi.org/10.5281/zenodo.25289586>
+
 This repository contains the complete publication package, LaTeX sources, self-contained figure datasets, and reproduction scripts for the study of four-dimensional $\mathrm{SU}(2)$ (and $\mathrm{SU}(3)$ center-locking) heat-kernel and 4D $D_4$ $\{3,3,4,3\}$ lattice gauge theory.
 
 > **Epistemic & Numerical Scope:** Closed analytic and geometric bounds are explicitly separated from open $L \to \infty$ constructive field-theory obligations (`O1`–`O2`, intermediate $D_4$ crossover window, and the infinite-4D Tomboulis twist-shift lemma). All numerical inequality checks are evaluated in deterministic IEEE 754 `float64` arithmetic (distinct from outward-rounded interval-arithmetic proofs).
@@ -38,6 +44,20 @@ cd journal_article && pdflatex -interaction=nonstopmode main.tex && pdflatex -in
 cd ../preprint_extended
 pdflatex -interaction=nonstopmode SU2_4D_Heat_Kernel_Block_RG_Extended_EN.tex && pdflatex -interaction=nonstopmode SU2_4D_Heat_Kernel_Block_RG_Extended_EN.tex && pdflatex -interaction=nonstopmode SU2_4D_Heat_Kernel_Block_RG_Extended_EN.tex
 pdflatex -interaction=nonstopmode SU2_4D_Heat_Kernel_Block_RG_Extended_HU.tex && pdflatex -interaction=nonstopmode SU2_4D_Heat_Kernel_Block_RG_Extended_HU.tex && pdflatex -interaction=nonstopmode SU2_4D_Heat_Kernel_Block_RG_Extended_HU.tex
+```
+
+## Citation
+
+```bibtex
+@article{Olcsak2026_SU2_4D_HK_BlockRG,
+  author       = {Olcsák, József},
+  title        = {Orbit-Space Bakry--Émery Curvature, Optimal Schur Block-RG Contraction, Cut-Locus Convolution Erasure, and Non-Perturbative No-Go Obstructions in Four-Dimensional SU(2) Heat-Kernel Lattice Gauge Theory},
+  year         = {2026},
+  version      = {1.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25289587},
+  url          = {https://doi.org/10.5281/zenodo.25289587}
+}
 ```
 
 ## License
