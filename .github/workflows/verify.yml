@@ -1,0 +1,24 @@
+name: Verify Mathematics & Bounds
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Run standalone verification suite
+        run: |
+          python3 -W error -B scripts/verify_orbit_space_ricci_and_cut_locus.py
+          python3 -W error -B scripts/verify_schur_minimax_and_octahedral_nogo.py
+          python3 -W error -B scripts/verify_s3_sturm_liouville_and_2loop_scaling.py
+          python3 -W error -B scripts/verify_covariant_blocking_and_cluster_bounds.py

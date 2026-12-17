@@ -98,8 +98,8 @@ def make_fig1(d1: dict) -> None:
     b_lus = d1["beta_kp_luscher_Delta20"]
     ax2.text(
         0.04, 0.08,
-        f"Analytic UV polymer collapse:\n"
-        f"Lüscher KP ($\\Delta=20$): $\\beta \\geq {b_lus:.0f}$\n"
+        f"Uniform-background tail conversion:\n"
+        f"1/30 Bethe-KP ($\\Delta=20$): $\\beta \\geq {b_lus:.0f}$\n"
         f"$\\mathcal{{Q}}_s$ 4-clique FP: $\\beta \\geq {b_fp:.2f}$ (222.3$\\times$)",
         transform=ax2.transAxes, fontsize=8.0,
         bbox=dict(boxstyle="round,pad=0.35", fc="#f8f9f9", ec="#bdc3c7", alpha=0.95),
@@ -125,19 +125,19 @@ def make_fig2(d2: dict) -> None:
     xi_sc = [row["xi_strong_coupling_tube"] for row in xi_wall]
     xi_2l = [row["xi_2loop_asymptotic"] for row in xi_wall]
 
-    ax1.axvspan(0.18, 0.397495, color="#abebc6", alpha=0.45, label=r"IR HK LSI ($\beta \leq 0.3975$)")
-    ax1.axvspan(0.397495, 2.3, color="#f9e79f", alpha=0.45, label=r"HK Zone I: DS $(0.3975, 2.3]$ (7 steps)")
-    ax1.axvspan(2.3, 8.0, color="#f5b7b1", alpha=0.45, label=r"HK Zone III: Crossover Core $(2.3, 8.0)$ (22 steps)")
-    ax1.axvspan(8.0, 23.361, color="#aed6f1", alpha=0.45, label=r"HK Zone II: 2-step UV $[8.0, 23.36]$ (59 steps)")
+    ax1.axvspan(0.18, 0.397495, color="#abebc6", alpha=0.45, label=r"IR Temporal BE ($\beta \leq 0.3975$)")
+    ax1.axvspan(0.397495, 2.3, color="#f9e79f", alpha=0.45, label=r"Zone I: DS $(0.3975, 2.3]$ (7 steps)")
+    ax1.axvspan(2.3, 8.0, color="#f5b7b1", alpha=0.45, label=r"Zone III: Open Core $(2.3, 8.0)$ (22 steps)")
+    ax1.axvspan(8.0, 23.361, color="#aed6f1", alpha=0.45, label=r"Zone II: Conditional $[8.0, 23.36]$ (59 steps)")
     ax1.axvspan(23.361, 40.0, color="#82e0aa", alpha=0.38)
     ax1.loglog(betas, xi_2l, "o-", color="#7b241c", lw=2.1, ms=5.0, label=r"2-loop $\xi(\beta)$")
     ax1.loglog(betas, xi_sc, "s--", color="#2471a3", lw=1.6, ms=4.2, label=r"SC tube $\xi_{\mathrm{SC}}(\beta)$")
     ax1.set_xlim(0.22, 36.0)
     ax1.set_ylim(1e-2, 1e26)
-    ax1.text(24.5, 1e10, "UV Rigorous\n4-clique FP", fontsize=7.8, color="#145a32", fontweight="bold")
+    ax1.text(24.5, 1e10, "Uniform-bg\n4-clique FP", fontsize=7.8, color="#145a32", fontweight="bold")
     ax1.set_xlabel(r"Inverse HK coupling $\beta$")
     ax1.set_ylabel(r"Correlation length $\xi(\beta)$ (lattice units)")
-    ax1.set_title(r"(a) Three-Zone Reduction & 2-Loop $\xi(\beta)$ Growth")
+    ax1.set_title(r"(a) Crossover Localization & 2-Loop $\xi(\beta)$ Growth")
     ax1.grid(True, which="both", alpha=0.25)
     ax1.legend(loc="upper left", fontsize=7.2, frameon=True, framealpha=0.92)
 
@@ -147,10 +147,7 @@ def make_fig2(d2: dict) -> None:
     ric_ceil = [2.25 for _ in b_h]
 
     ax2.plot(b_h, ric_ceil, "--", color="#117864", lw=2.0, label=r"Quotient Ricci floor $+2.25$")
-    ax2.plot(b_h, s_pp, "o-", color="#922b21", lw=2.2, ms=5.5, label=r"Single-scale $S_{\mathrm{HK}}''(\pi)$")
-    steps_b8 = d2["cut_locus_erasure_beta8_steps"]
-    k_vals = [s["k"] for s in steps_b8]
-    s_vals = [s["S_hk_pp_pi"] for s in steps_b8]
+    ax2.plot(b_h, s_pp, "o-", color="#922b21", lw=2.2, ms=5.5, label=r"Single-plaquette $S_{\mathrm{HK}}''(\pi)$")
 
     ax2.set_xlabel(r"Inverse HK coupling $\beta$")
     ax2.set_ylabel(r"Curvature / Hessian density per plaquette")
@@ -159,17 +156,20 @@ def make_fig2(d2: dict) -> None:
     ax2.grid(True, alpha=0.25)
     ax2.legend(loc="upper left", frameon=True, framealpha=0.92)
 
-    ins = ax2.inset_axes([0.09, 0.12, 0.43, 0.40])
-    ins.axhline(2.25, color="#117864", ls="--", lw=1.1)
-    ins.plot(k_vals, [-v for v in s_vals], "s-", color="#1b4f72", lw=1.7, ms=4.5)
-    ins.set_yscale("log")
-    ins.set_title(r"4-plaquette conv. $K_{\mathrm{HK}}^{*4}$ ($\beta=8.0$)", fontsize=7.3)
-    ins.set_xlabel(r"Convolution depth $k$", fontsize=7.5)
-    ins.set_ylabel(r"$|S_{\mathrm{HK}}''(\pi)|$", fontsize=7.5)
-    ins.set_xticks(k_vals)
-    ins.tick_params(labelsize=7.2)
+    b_zoom = np.array([row["beta"] for row in hess if row["beta"] <= 2.3], dtype=float)
+    s_zoom = np.array([abs(row["S_HK_d2_pi_poisson_FD"]) for row in hess if row["beta"] <= 2.3], dtype=float)
+    ins = ax2.inset_axes([0.10, 0.13, 0.44, 0.40])
+    ins.axhline(2.25, color="#117864", ls="--", lw=1.2, label=r"$+2.25$")
+    ins.semilogy(b_zoom, 24.0 * s_zoom, "d-", color="#922b21", lw=1.5, ms=3.5, label=r"$24|S''(\pi)|$ ($\beta \geq 0.391$)")
+    ins.semilogy(b_zoom, 6.0 * s_zoom, "s--", color="#d35400", lw=1.5, ms=3.5, label=r"$6|S''(\pi)|$ ($\beta \geq 0.572$)")
+    ins.semilogy(b_zoom, s_zoom, "o:", color="#1b4f72", lw=1.5, ms=3.5, label=r"$|S''(\pi)|$ ($\beta \geq 1.072$)")
+    ins.set_title(r"Exact cut-locus crossings vs. $+2.25$", fontsize=7.2)
+    ins.set_xlabel(r"Coupling $\beta$", fontsize=7.4)
+    ins.set_ylabel(r"Magnitude", fontsize=7.4)
+    ins.set_ylim(0.5, 600.0)
+    ins.tick_params(labelsize=7.0)
     ins.grid(True, which="both", alpha=0.25)
-    ins.text(0.15, 0.015, r"$k_*=2$ crosses $+2.25$", fontsize=7.0, color="#117864")
+    ins.legend(loc="lower right", fontsize=5.8, frameon=True, framealpha=0.90)
 
     for ext in ("pdf", "png"):
         fig.savefig(FIG_DIR / f"fig2_orbit_quotient_cutlocus_3zone.{ext}", bbox_inches="tight")
@@ -209,8 +209,8 @@ def make_fig3(d3: dict) -> None:
     g6 = [r["mult6_exact_gap"] for r in s3]
     be1 = [r["mult1_pointwise_BE_pi"] for r in s3]
 
-    ax2.plot(b_s3, g6, "s-", color="#117864", lw=2.1, ms=5.5, label=r"Exact $S^3$ radial gap ($m=6$)")
-    ax2.plot(b_s3, g1, "o-", color="#1b4f72", lw=2.1, ms=5.5, label=r"Exact $S^3$ radial gap ($m=1$)")
+    ax2.plot(b_s3, g6, "s-", color="#117864", lw=2.1, ms=5.5, label=r"Full $S^3$ gap $\lambda_{0,\ell=1}$ ($m=6$)")
+    ax2.plot(b_s3, g1, "o-", color="#1b4f72", lw=2.1, ms=5.5, label=r"Full $S^3$ gap $\lambda_{0,\ell=1}$ ($m=1$)")
     ax2.plot(b_s3, be1, "^--", color="#c0392b", lw=1.8, ms=5.2, label=r"Pointwise BE floor at $\theta=\pi$ ($m=1$)")
     ax2.axhline(3.0, color="#555555", ls=":", lw=1.1, label=r"$\mathrm{SU}(2)$ Haar gap ($3.0$)")
     ax2.set_yscale("symlog", linthresh=8.0)
@@ -218,7 +218,7 @@ def make_fig3(d3: dict) -> None:
     ax2.set_ylim(-1500, 80)
     ax2.set_xlabel(r"Inverse HK coupling $\beta$")
     ax2.set_ylabel("Spectral / Bakry–Émery gap (symlog)")
-    ax2.set_title(r"(b) Exact Radial $S^3$ Spectral Gap vs. Pointwise Collapse")
+    ax2.set_title(r"(b) Exact Full $S^3$ Gap $\min(\lambda_{1,\ell=0},\lambda_{0,\ell=1})$ vs. BE Collapse")
     ax2.grid(True, which="both", alpha=0.25)
     ax2.legend(loc="lower left", frameon=True, framealpha=0.92)
 
@@ -273,7 +273,7 @@ def make_fig4(d4: dict) -> None:
     ax2.axvspan(2.3, 8.0, color="#f5b7b1", alpha=0.22, label=r"Crossover core $\beta \in (2.3, 8.0)$")
     ax2.set_xlabel(r"Inverse HK coupling $\beta$")
     ax2.set_ylabel(r"Single-link conditional gap $\lambda_1$")
-    ax2.set_title(r"(b) 3D Octahedral Monopole-Junction No-Go ($\|S_{\mathrm{oct}}\|=0$)")
+    ax2.set_title(r"(b) 3D Octahedral Frustrated Double-Well No-Go ($\|S_{\mathrm{oct}}\|=0$)")
     ax2.set_ylim(1e-4, 6.0)
     ax2.grid(True, which="both", alpha=0.25)
     ax2.legend(loc="lower left", frameon=True, framealpha=0.92)

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use the derivations, bounds, or verification scripts in this repository, please cite it as below."
+type: software
+title: "Orbit-Space Bakry-Emery Curvature, Minimax Schur Block-RG Contraction, and Cut-Locus No-Go Obstructions in Four-Dimensional SU(2) Heat-Kernel Lattice Gauge Theory"
+version: 2.0.0
+date-released: 2026-12-17
+authors:
+  - family-names: Olcsák
+    given-names: József
+    orcid: "https://orcid.org/0009-0003-7311-6522"
+    affiliation: "Independent Researcher, Budapest, Hungary"
+doi: 10.5281/zenodo.25289587
+url: "https://github.com/jolcsak/su2-4d-heat-kernel-block-rg"
+license: MIT
+keywords:
+  - lattice-gauge-theory
+  - su2-yang-mills
+  - heat-kernel-action
+  - bakry-emery-curvature
+  - log-sobolev-inequality
+  - renormalization-group
+  - schur-complement
+  - cluster-expansion

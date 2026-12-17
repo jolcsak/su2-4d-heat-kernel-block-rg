@@ -1,22 +1,6 @@
-Creative Commons Attribution 4.0 International (CC BY 4.0) — Manuscripts, Figures, and Datasets
-MIT License — Source Code and Reproduction Scripts
-
-================================================================================
-PART I: CC BY 4.0 (Manuscripts, LaTeX Sources, Figures, Numerical Datasets)
-================================================================================
+MIT License
 
 Copyright (c) 2026 József Olcsák (ORCID: 0009-0003-7311-6522)
-
-The manuscripts, LaTeX documents, figures (`figures/*.pdf`, `figures/*.png`),
-and datasets (`data/figure_datasets.json`) in this repository are licensed under
-the Creative Commons Attribution 4.0 International License (CC BY 4.0).
-Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
-
-================================================================================
-PART II: MIT License (Python Figure Generation and Verification Scripts)
-================================================================================
-
-Copyright (c) 2026 József Olcsák
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
