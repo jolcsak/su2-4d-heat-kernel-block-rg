@@ -289,12 +289,13 @@ def main() -> None:
     # 2. Transparent Delta=20 polymer activity thresholds (monomers vs connected animals)
     q_mono_kp = 1.0 / (math.e * 21.0)
     q_mono_dob = (20.0 ** 20) / (21.0 ** 21)
+    q_mono_shearer = (19.0 ** 19) / (20.0 ** 20)
     q_mono_fp = float(-minimize_scalar(lambda z: -z / (z + (1.0 + 5.0 * z) ** 4), bounds=(1e-9, 1.0), method="bounded").fun)
     q_anim_bethe_kp = float(-minimize_scalar(lambda B: -(B / ((1.0 + B) ** 19)) * math.exp(-21.0 * B * (1.0 + B)), bounds=(1e-12, 1.0 / 18.0 - 1e-12), method="bounded", options={"xatol": 1e-14}).fun)
     q_anim_cl_fp = float(-minimize_scalar(lambda B: -(B / ((1.0 + B) ** 15)) / (B * ((1.0 + B) ** 5) + (1.0 + 5.0 * B * ((1.0 + B) ** 5)) ** 4), bounds=(1e-12, 1.0 / 14.0 - 1e-12), method="bounded", options={"xatol": 1e-14}).fun)
     assert abs(q_anim_bethe_kp - 0.00913119) < 1e-7 and abs(q_anim_cl_fp - 0.01002673) < 1e-7
     print("[Cluster Bounds on Delta=20]")
-    print(f"  Size-1 monomer baselines: KP={q_mono_kp:.6f}, Dobrushin/Shearer={q_mono_dob:.6f}, 4cl-FP={q_mono_fp:.6f}")
+    print(f"  Size-1 monomer baselines: KP={q_mono_kp:.6f}, Dobrushin={q_mono_dob:.6f}, Shearer={q_mono_shearer:.6f}, 4cl-FP={q_mono_fp:.6f}")
     print(f"  All-size connected animals (|w(gamma)| <= q^|gamma|): Bethe-KP={q_anim_bethe_kp:.8f}, Link-Clique 4cl-FP={q_anim_cl_fp:.8f} (+{(q_anim_cl_fp/q_anim_bethe_kp - 1)*100:.2f}%)")
 
     # 3. Uniform Abelianized chromomagnetic pure-kernel stability radii (L in {4, 6, 8})
