@@ -1,10 +1,11 @@
 # Orbit-Space Bakry–Émery Curvature, Minimax Schur Block-RG Contraction, and Cut-Locus No-Go Obstructions in Four-Dimensional SU(2) Heat-Kernel Lattice Gauge Theory
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25289587.svg)](https://doi.org/10.5281/zenodo.25289587)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25324602.svg)](https://doi.org/10.5281/zenodo.25324602)
 [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25289586.svg)](https://doi.org/10.5281/zenodo.25289586)
 
-- **Zenodo Concept DOI (all versions):** <https://doi.org/10.5281/zenodo.25289586>
-- **Zenodo `v1.0.0` Archival Record:** <https://zenodo.org/records/25289587> (`10.5281/zenodo.25289587`)
+- **Zenodo Concept DOI (always resolves to latest):** <https://doi.org/10.5281/zenodo.25289586>
+- **Zenodo `v2.0.0` Archival Record:** <https://zenodo.org/records/25324602> (`10.5281/zenodo.25324602`)
+- **Superseded `v1.0.0` Record:** <https://zenodo.org/records/25289587> (`10.5281/zenodo.25289587`)
 
 This repository contains the `v2.0.0` standalone analytical manuscript (`journal_article/`), from-scratch symbolic/numerical verification suite (`scripts/verify_*.py`), publication figures (`figures/fig1..fig4.{pdf,png}`), and reproducible build configuration for four-dimensional $\mathrm{SU}(2)$ heat-kernel (HK) lattice gauge theory on periodic hypercubic tori $(\mathbb{Z}/L\mathbb{Z})^4$.
 
@@ -65,7 +66,7 @@ See [`CITATION.cff`](CITATION.cff) or cite:
   year         = {2026},
   version      = {2.0.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25289587},
-  url          = {https://doi.org/10.5281/zenodo.25289587}
+  doi          = {10.5281/zenodo.25324602},
+  url          = {https://doi.org/10.5281/zenodo.25324602}
 }
 ```
